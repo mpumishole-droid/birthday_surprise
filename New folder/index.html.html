@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>💖 For You 💖</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&family=Great+Vibes&family=Playball&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    background: radial-gradient(circle at top, #0a0a0a, #1a1a1a);
+    color: #f5f5f5;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(212,175,55,0.1), transparent);
+    z-index: -1;
+}
+
+#lock {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    display: none;
+    padding: 20px;
+    animation: fadeIn 2s ease-in;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* Title */
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 48px;
+    background: linear-gradient(45deg, #d4af37, #f7e7a1, #d4af37);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px rgba(212,175,55,0.5); }
+    to { text-shadow: 0 0 25px rgba(212,175,55,1); }
+}
+
+/* Name */
+#name {
+    font-family: 'Playball', cursive;
+    font-size: 34px;
+    background: linear-gradient(45deg, #d4af37, #f7e7a1, #d4af37);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%,100% {transform: scale(1);}
+    50% {transform: scale(1.05);}
+}
+
+/* Subheadings */
+h2, h3 {
+    font-family: 'Playball', cursive;
+    color: white;
+}
+
+/* Cards */
+.card {
+    background: rgba(255,255,255,0.05);
+    border-radius: 25px;
+    padding: 20px;
+    margin: 20px 0;
+    backdrop-filter: blur(12px);
+}
+
+#message {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+button {
+    padding: 12px 22px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(45deg, #d4af37, #f7e7a1);
+    color: black;
+}
+
+.gallery {
+    width: 100%;
+    border-radius: 15px;
+    margin-top: 10px;
+}
+
+.cake {
+    font-size: 90px;
+    filter: drop-shadow(0 0 15px #d4af37);
+}
+
+/* Lights */
+.light {
+    position: fixed;
+    bottom: -10px;
+    width: 6px;
+    height: 6px;
+    background: #d4af37;
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: floatUp 10s linear infinite;
+}
+
+@keyframes floatUp {
+    0% {transform: translateY(0); opacity: 0;}
+    20% {opacity: 0.6;}
+    100% {transform: translateY(-100vh); opacity: 0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCK -->
+<div id="lock">
+    <h2>💌 Enter your name</h2>
+    <input id="nameInput" placeholder="Your name">
+    <button onclick="unlock()">Open 💖</button>
+</div>
+
+<!-- MAIN -->
+<div class="container" id="main">
+
+<h1>Happy Birthday My Pookie Bear</h1>
+<div id="name"></div>
+
+<div class="card">
+    <p id="message"></p>
+</div>
+
+<div class="card">
+    <h3 onclick="playVoice()" style="Cursor:pointer;">
+    ▶️ Play My Voice💞🥳
+	</h3>
+    <audio id="voice" control>
+        <source src="my-voice.mp3.mp3">
+    </audio>
+</div>
+
+<style>
+ .gallery {
+   display: grid;
+   grid-template-columns: repeat(3, 1fr); /* 3 per row */
+   gap: 10px; /* space between images */ 
+ }
+
+ .gallery img {
+   width: 100%;  /* makes image fit the grid box */
+   height: auto; /* keeps proportion */
+   border-radius: 8px; /* optional nice look */
+ }
+</style>
+
+<div class="gallery">
+    <h3>Our Best Moments Yet...</h3>
+    <img src="img1.jpeg">
+    <img src="img2.jpeg">
+    <img src="img3.jpeg">
+    <img src="img4.jpeg">
+    <img src="img5.jpeg">
+    <img src="img6.jpeg">
+    <img src="img7.jpeg">
+</div>
+
+<div class="card">
+    <h3>Make a wish...</h3>
+    <div class="cake">🎂</div>
+    <button onclick="makeWish()">Make a Wish ✨</button>
+</div>
+
+<div class="card" id="videoSection" style="display:none;" >
+    <h3>One last thing...</h3>
+    <iframe width="100%" height="200"
+        src="the_only_reason.mp4"
+        frameborder="0" allowfullscreen>
+    </iframe>
+</div>
+
+</div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" preload="auto">
+    <source src="romantic-music.mp3.mp3">
+</audio>
+
+<script>
+const correctName = "Ongama";
+
+const text = "There are peole who come into your life...and there is you my love.You didn't just come into my life,you changed it. You became what we call a missing Rib,my peace, my happiness, my joy, my everything.You became a puzzle that completes me as a human.You became a part of me i can't replace, you became my bestfriend, my partner, my protector, my leader, soon to be my fiance then husband,i want to be the one who witness your life,who can testify and say yes he is that type of person, i want to be the one you share your forever with.You are a very special person in my life and i'll do everything to make sure you see that, yes we have our own differences, but your patience and your love bought us this far,i can't begin to express how grateful i am to have met you, you tought me love, kindness, respect and to always be the best version of myself i am forever grateful to you and your teachings.Today, I celebrate you...not beaucause it's your birthday but because you exist.And I am so lucky that you do.Continue being a Blessing to everyone around you and yourself, mina i'm proud of you, and the man you're becoming and i hope and pray that you make yourself proud,i pray that God give you strength everyday, guide you, show you the way, so that you can be a leader who is influenced by the Holy spirit.I want you to be the Father, husband and partner you are proud of.May God continue to open doors for you.I love you to infinity and beyond.💗💝💞";
+
+function unlock() {
+    const input = document.getElementById("nameInput").value;
+
+    if (input.toLowerCase() === correctName.toLowerCase()) {
+        document.getElementById("lock").style.display = "none";
+        document.getElementById("main").style.display = "block";
+
+        document.getElementById("name").innerText = "💖 " + correctName + " 💖";
+
+        const music = document.getElementById("bgMusic");
+        music.volume = 0;
+        music.play();
+
+        // Fade in music
+        let vol = 0;
+        let fade = setInterval(() => {
+            if (vol < 1) {
+                vol += 0.05;
+                music.volume = vol;
+            } else {
+                clearInterval(fade);
+            }
+        }, 300);
+
+        // Play voice after delay
+        setTimeout(() => {
+            document.getElementById("voice").play();
+        }, 1500);
+
+        typeMessage();
+        createLights();
+
+    } else {
+        alert("💔 Try again...");
+    }
+}
+
+let i = 0;
+function typeMessage() {
+    if (i < text.length) {
+        document.getElementById("message").innerHTML += text.charAt(i);
+        i++;
+        let speed = (text[i] === "." || text[i] === ",") ? 200 : 40;
+        setTimeout(typeMessage, speed);
+    }
+}
+
+function createLights() {
+    setInterval(() => {
+        let light = document.createElement("div");
+        light.className = "light";
+        light.style.left = Math.random() * 100 + "%";
+        document.body.appendChild(light);
+
+        setTimeout(() => light.remove(), 10000);
+    }, 800);
+}
+
+function makeWish() {
+    setTimeout(() => {
+        document.getElementById("videoSection").style.display = "block";
+        alert("💖 I love you Ongama Mnqayi... Happy Birthday 💖🥳🥳💞");
+    }, 800);
+}
+function playVoice() {
+    const voice = document.getElementById("voice");
+	const music = document.getElementById("bgMusic");
+	
+	// lower background music 
+	music.volume = 0.2;
+	
+	voice.currentTime = 0;
+	voice.play();
+	
+	// restore music after Voice
+	voice.onended = () => {
+	     music.volume = 0.6;
+	};
+    // LOAD VIDEO ONLY WHEN BUTTON CLICKED 
+    const videocontainer = document.getElementById("videoContainer"); 
+}
+	
+</script>
+
+</body>
+</html>
